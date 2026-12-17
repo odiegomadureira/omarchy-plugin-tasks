@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "odiegomadureira.tasks",
+  "name": "Tasks",
+  "version": "1.0.0",
+  "author": "Diego Madureira",
+  "license": "MIT",
+  "description": "To-do list in the bar: overdue, today and upcoming, with quick entry, snooze, repeating tasks and reminders on time.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Tasks",
+    "description": "Clipboard icon in the bar; panel to add, check, snooze and delete tasks.",
+    "category": "Utilities",
+    "allowMultiple": false,
+    "defaultSection": "left"
+  }
+}
