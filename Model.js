@@ -102,12 +102,12 @@ function parseDay(iso) {
   return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]))
 }
 
-// "today", "tomorrow", "yesterday" or "Fri 30 Oct".
+// "today", "tomorrow", "yesterday" or "30 Oct".
 function dayLabel(it, tr) {
   if (it.day_offset === 0) return tr.t("day.today")
   if (it.day_offset === 1) return tr.t("day.tomorrow")
   if (it.day_offset === -1) return tr.t("day.yesterday")
-  return parseDay(it.day).toLocaleDateString(Qt.locale(tr.locale), "ddd d MMM")
+  return parseDay(it.day).toLocaleDateString(Qt.locale(tr.locale), "d MMM")
 }
 
 function timeLine(it, withDay, tr) {

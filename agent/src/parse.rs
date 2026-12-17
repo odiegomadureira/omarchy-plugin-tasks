@@ -292,9 +292,9 @@ mod tests {
     #[test]
     fn tags_priority_and_repeat() {
         let today = d("2026-11-02");
-        let r = parse_quick("Check backups #eavmicl #Backup ! monday 9h weekly", today, true).unwrap();
+        let r = parse_quick("Check backups #ops #Backup ! monday 9h weekly", today, true).unwrap();
         assert_eq!(r.title, "Check backups");
-        assert_eq!(r.tags, vec!["eavmicl", "backup"]);
+        assert_eq!(r.tags, vec!["ops", "backup"]);
         assert!(r.high);
         assert_eq!((r.day, r.time.as_deref(), r.repeat), (Some(d("2026-11-09")), Some("09:00"), Some(Repeat::Weekly)));
         assert_eq!(parse_quick("Pay rent every month", today, true).unwrap().repeat, Some(Repeat::Monthly));

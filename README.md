@@ -2,6 +2,8 @@
 
 A to-do list in the Omarchy bar: overdue, today and upcoming tasks, quick entry, snooze, repeating tasks and reminders on time.
 
+![Tasks](preview.png)
+
 ## Features
 
 - Clipboard icon in the bar, red when something is overdue or a time has passed; hover shows the next task

@@ -560,7 +560,7 @@ Panel {
         readonly property int position: section.start + index
         readonly property bool current: position === root.cursor
         readonly property bool isDone: !!modelData.done
-        readonly property string subline: Model.details(modelData, root.tr)
+        readonly property string subline: [section.withDay ? Model.timeLine(modelData, true, root.tr) : "", Model.details(modelData, root.tr)].filter(function(x) { return x !== "" }).join("  ·  ")
         property int hovering: 0
         readonly property bool highlight: current || area.containsMouse || hovering > 0
         // 0 = in place, 1 = slid out (down and faded); `appear` goes 0 -> 1 when
@@ -627,7 +627,7 @@ Panel {
 
           Plain {
             Layout.alignment: Qt.AlignVCenter
-            visible: text !== "" && !row.highlight
+            visible: text !== "" && !row.highlight && !section.withDay
             text: Model.timeLine(row.modelData, section.withDay, root.tr)
             color: row.modelData.passed ? root.urgent : root.dim
             font.pixelSize: Style.font.bodySmall
