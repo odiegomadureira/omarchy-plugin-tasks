@@ -109,7 +109,7 @@ Panel {
     entry.text = ""
   }
 
-  function toggle(id) { act(id, ["toggle", String(id)]) }
+  function toggleTask(id) { act(id, ["toggle", String(id)]) }
   function remove(id) { act(id, ["rm", String(id)]) }
   function snooze(id, how) { act(id, ["snooze", String(id), how]) }
 
@@ -253,7 +253,7 @@ Panel {
       case Qt.Key_Return:
       case Qt.Key_Enter:
         if (!empty) root.submit()
-        else if (current) root.toggle(current.id)
+        else if (current) root.toggleTask(current.id)
         event.accepted = true; break
       case Qt.Key_Delete:
         if (current) { root.remove(current.id); event.accepted = true }
@@ -585,7 +585,7 @@ Panel {
           anchors.fill: parent
           hoverEnabled: true
           cursorShape: Qt.PointingHandCursor
-          onClicked: root.toggle(row.modelData.id)
+          onClicked: root.toggleTask(row.modelData.id)
         }
 
         RowLayout {
